@@ -184,7 +184,7 @@ function card(r,sch){
   h+='<div class="row"><button class="p" onclick="openEdit(\''+id+'\')">予定・結果メモを入力</button>'
    +(r.削除?'<button onclick="del(\''+id+'\',false)">元に戻す</button>':'<button class="d" onclick="del(\''+id+'\',true)">削除</button>')+'</div></details>';
   return h}
-function call(fn,okmsg){busy=true;fn.withSuccessHandler(function(){busy=false;if(okmsg)toast(okmsg);load(true)}).withFailureHandler(function(){busy=false;toast('うまくいきませんでした。もう一度お試しください')})}
+function call(fn,okmsg){busy=true;return fn.withSuccessHandler(function(){busy=false;if(okmsg)toast(okmsg);load(true)}).withFailureHandler(function(){busy=false;toast('うまくいきませんでした。もう一度お試しください')})}
 function join(id,k){call(google.script.run).setJoin(id,me,k)}
 function setSt(id,v){call(google.script.run,'状況を「'+v+'」にしました').saveRow(id,{状況:v},me)}
 function own(id){var r=D.rows.filter(function(x){return x.id===id})[0],o=owners(r),i=o.indexOf(me);if(i>=0)o.splice(i,1);else o.push(me);call(google.script.run,'担当を更新しました').saveRow(id,{担当者:o.join('、')},me)}
