@@ -19,13 +19,13 @@
 header{background:#1f6feb;color:#fff;padding:8px 12px}
 header h1{margin:0;font-size:17px}header .s{font-size:12px;opacity:.95}
 .tabs{display:flex;position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid #1f6feb}
-.tab{flex:1;padding:12px 4px;border:0;background:#fff;font-size:16px;color:#555;border-radius:0}
+.tab{flex:1;white-space:nowrap;padding:12px 2px;border:0;background:#fff;font-size:16px;color:#555;border-radius:0}
 .tab.on{background:#1f6feb;color:#fff;font-weight:bold}
 html,body{overflow-x:hidden;max-width:100vw}.sub{padding:8px 10px;background:#fff;border-bottom:1px solid #ddd;max-width:100vw;overflow:hidden}.card{max-width:100%}.card .row{min-width:0}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
 .chip{white-space:nowrap;padding:6px 12px;border-radius:16px;border:1px solid #bbb;background:#fff;font-size:14px;color:#333}
 .chip.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
-.sel{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sel select{flex:1;min-width:30%;padding:7px;font-size:14px}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sel select{flex:1 1 44%;min-width:0;max-width:100%;padding:7px 4px;font-size:14px;text-overflow:ellipsis}
 main{padding:10px;max-width:700px;margin:auto;padding-bottom:90px}
 .card{background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:8px;box-shadow:0 1px 3px #0002}.card>summary{list-style:none;display:flex;gap:10px;align-items:center;cursor:pointer;padding:2px 0}.card>summary::-webkit-details-marker{display:none}
 .ic{width:42px;height:42px;border-radius:10px;font-size:19px;font-weight:bold;display:flex;align-items:center;justify-content:center;flex:none}.smt{min-width:0;flex:1}.sm1{font-weight:bold;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sm2{font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sm3{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chev{color:#999;flex:none}.card[open]>summary{border-bottom:1px solid #eee;margin-bottom:6px;padding-bottom:6px}
@@ -53,7 +53,7 @@ textarea{min-height:70px}.stsel{padding:6px;border-radius:8px;border:1px solid #
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;background:#222;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:20}
 </style></head><body>
 <header><h1>協賛フォロー <small id="who"></small> <button onclick="rename()" style="padding:2px 8px;font-size:12px">名前変更</button></h1><div class="s"><span id="sum"></span></div><div class="s"><button onclick="load(true,true)" style="padding:3px 10px;font-size:13px">🔄 最新にする</button> <span id="ts">取得中…</span></div></header>
-<div class="tabs"><button class="tab on" id="tab-sch" onclick="setTab('sch')">📅 予定</button><button class="tab" id="tab-list" onclick="setTab('list')">🏢 訪問先リスト</button><button class="tab" id="tab-hist" onclick="setTab('hist')">🕘 履歴</button></div>
+<div class="tabs"><button class="tab on" id="tab-sch" onclick="setTab('sch')">📅 予定</button><button class="tab" id="tab-list" onclick="setTab('list')">🏢 訪問先</button><button class="tab" id="tab-hist" onclick="setTab('hist')">🕘 履歴</button></div>
 <div class="sub" id="sub"></div>
 <main id="list">読み込み中…</main>
 <button class="fab p" onclick="openEdit()">＋ 訪問先を追加</button>
@@ -121,7 +121,7 @@ function renderList(rows,cnt){
   var own=['すべて','担当なし'].concat(people());var cus=['すべて'].concat(CUS);
   var sts=['すべて'].concat(ST).concat(['削除済']);
   var sorts=['おすすめ順','コラボ見込みが高い順','仕事につながる順','町内広告が効く順','イメージUPが大きい順','顧客別(BtoC先)','協賛額が高い順','エリア順','業種順','担当者順','面会予定が近い順','更新が新しい順','社名順'];
-  $('sub').innerHTML='<input class="q" id="q" type="search" placeholder="社名・住所・電話・業種・メモで探す(一部だけでOK)" value="'+esc(F.q)+'" oninput="F.q=this.value;renderListBody()">'
+  $('sub').innerHTML='<input class="q" id="q" type="search" placeholder="社名・住所・電話・業種で探す" value="'+esc(F.q)+'" oninput="F.q=this.value;renderListBody()">'
    +'<div class="row"><button class="p" style="background:#d33" onclick="resetF()">✕ 絞り込みを全部解除</button></div>'+'<div class="chips">'+sts.map(function(f){return'<button class="chip '+(f===F.st?'on':'')+'" onclick="F.st=\''+f+'\';render()">'+f+(cnt[f]!==undefined?' '+cnt[f]:'')+'</button>'}).join('')+'</div>'
    +'<div class="row"><button class="chip '+(F.t2?'on':'')+'" onclick="F.t2=!F.t2;render()">💼仕事につながりそう</button><button class="chip '+(F.t1?'on':'')+'" onclick="F.t1=!F.t1;render()">📣町内広告向き</button><button class="chip '+(F.t3?'on':'')+'" onclick="F.t3=!F.t3;render()">✨イメージUP</button></div>'
    +'<div class="sel">'+sel('cus',cus,F.cus,'顧客:')+sel('own',own,F.own,'担当:')+sel('area',areas,F.area,'エリア:')+sel('cat',['すべて'].concat(CATS),F.cat,'業種:')+sel('sort',sorts,F.sort,'並び:')+'</div>'+(F.sort!=='おすすめ順'?'<div class="row"><button class="p" onclick="F.sort=SORT0;render()">★ おすすめ順に戻す</button></div>':'<div class="small" style="margin-top:4px">★おすすめ順 = ①にぎフェスの協賛額が多い → ②仕事・広告・イメージ・BtoCの見込みが高い → ③星田エリアを最優先 → 交野市内の地域順(済・辞退・対象外は下へ)</div>');
