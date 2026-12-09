@@ -34,7 +34,7 @@ main{padding:10px;max-width:700px;margin:auto;padding-bottom:90px}
 .warn{background:#fff3cd;color:#7a5b00}.ok{background:#d9f2e1;color:#16622d}.red{background:#f6d3d3;color:#8a1c1c}
 .b-BtoC{background:#ffe3ef;color:#8a1f4b}.b-BtoB{background:#dfe9ff;color:#1f3f8a}.b-両方{background:#e8e0ff;color:#4b2a8a}.b-団体{background:#e6e6e6}
 .e-高{background:#d9f2e1;color:#16622d}.e-中{background:#fff3cd;color:#7a5b00}.e-低{background:#eee;color:#666}.e-不明{background:#f3f3f3;color:#999}
-.st-未訪問{background:#e6e6e6;color:#555}.st-訪問予定{background:#fff3b0;color:#7a5b00}.st-訪問済{background:#cfe3ff;color:#1f4f9a}.st-返事待ち{background:#ffd9a0;color:#8a4b00}.st-承諾{background:#bdeccb;color:#145a2a}.st-辞退{background:#f3c4c4;color:#8a1c1c}.st-保留{background:#e3d6f7;color:#4b2a8a}.st-対象外{background:#ddd;color:#888}
+.st-未接触{background:#e6e6e6;color:#555}.st-訪問予定{background:#fff3b0;color:#7a5b00}.st-訪問済{background:#cfe3ff;color:#1f4f9a}.st-返事待ち{background:#ffd9a0;color:#8a4b00}.st-承諾{background:#bdeccb;color:#145a2a}.st-辞退{background:#f3c4c4;color:#8a1c1c}.st-保留{background:#e3d6f7;color:#4b2a8a}.st-対象外{background:#ddd;color:#888}
 .day{font-weight:bold;margin:14px 2px 6px;color:#1f6feb}.day.today{color:#c33}
 .when{font-size:18px;font-weight:bold;color:#1f6feb}
 button,select,input,textarea{font:inherit}
@@ -63,8 +63,8 @@ button:active,.chip:active{transform:scale(.94);filter:brightness(.85)}summary:a
 <button class="fab p" onclick="openEdit()">＋ 訪問先を追加</button>
 <div class="sheet" id="sheet"><div class="in" id="sin"></div></div><div id="toast"></div>
 <script>
-var ST=['未訪問','訪問予定','訪問済','返事待ち','承諾','辞退','保留','対象外'];
-var IC={'未訪問':'未','訪問予定':'訪','訪問済':'済','返事待ち':'待','承諾':'◎','辞退':'×','保留':'保','対象外':'外'};
+var ST=['未接触','訪問予定','訪問済','返事待ち','承諾','辞退','保留','対象外'];
+var IC={'未接触':'未','訪問予定':'訪','訪問済':'済','返事待ち':'待','承諾':'◎','辞退':'×','保留':'保','対象外':'外'};
 var CATS=['建設・住宅・設備','製造・工場','運輸・物流','飲食・食品','自動車・燃料','小売・サービス','医療・福祉','教育・保育','金融','士業・専門職','団体・組合','宗教','メディア・情報','警備・その他','不明'];
 var LV=['高','中','低','不明'],CUS=['BtoC','BtoB','両方','団体','不明'];
 var SORT0='おすすめ順';
@@ -126,7 +126,7 @@ function render(){
   var rows=D.rows.filter(function(r){return !r.削除});
   var cnt={};ST.forEach(function(s){cnt[s]=0});rows.forEach(function(r){cnt[r.状況]=(cnt[r.状況]||0)+1});
   var tot=rows.filter(function(r){return r.状況!=='対象外'}).length,money=0;rows.forEach(function(r){if(r.状況==='承諾')money+=Number(r.推定協賛額)||0});
-  $('sum').textContent='全'+tot+'件 ・ 訪問済'+cnt['訪問済']+' ・ 承諾'+cnt['承諾']+' ・ 予定'+cnt['訪問予定']+' ・ 未訪問'+cnt['未訪問'];
+  $('sum').textContent='全'+tot+'件 ・ 訪問済'+cnt['訪問済']+' ・ 承諾'+cnt['承諾']+' ・ 予定'+cnt['訪問予定']+' ・ 未接触'+cnt['未接触'];
   if(tab==='sch')return renderSch(rows);
   if(tab==='dash')return renderDash(rows);
   if(tab==='hist'){renderHist();return}
@@ -244,7 +244,7 @@ function renderDash(rows){
   var T=tgt(),cnt={};ST.forEach(function(s){cnt[s]=0});rows.forEach(function(r){cnt[r.状況]=(cnt[r.状況]||0)+1});
   var acc=rows.filter(function(r){return r.状況==='承諾'}),sum=0,noAmt=0,bands={'〜1万円':0,'〜3万円':0,'〜5万円':0,'〜10万円':0,'10万円超':0,'金額未入力':0};
   acc.forEach(function(r){var a=amt(r);if(a==null){noAmt++;bands['金額未入力']++;sum+=Number(r.推定協賛額)||0;return}sum+=a;bands[a<=10000?'〜1万円':a<=30000?'〜3万円':a<=50000?'〜5万円':a<=100000?'〜10万円':'10万円超']++});
-  var tot=rows.filter(function(r){return r.状況!=='対象外'}).length,touched=rows.filter(function(r){return r.状況!=='未訪問'&&r.状況!=='対象外'}).length;
+  var tot=rows.filter(function(r){return r.状況!=='対象外'}).length,touched=rows.filter(function(r){return r.状況!=='未接触'&&r.状況!=='対象外'}).length;
   var visited=cnt['訪問済']+cnt['返事待ち']+cnt['承諾']+cnt['辞退']+cnt['保留'];
   var pend=0;rows.forEach(function(r){if(r.状況==='訪問予定'||r.状況==='訪問済'||r.状況==='返事待ち')pend+=Number(r.推定協賛額)||0});
   var pct=Math.round(sum/T*1000)/10,w=Math.min(100,pct),left=Math.max(0,T-sum);
@@ -259,7 +259,7 @@ function renderDash(rows){
   h+='<div class="row" style="gap:8px">'+box(touched+'/'+tot,'接触した件数')+box(visited,'訪問した件数')+box(cnt['承諾'],'協賛が決まった件数','#1b8a3a')+'</div>';
   h+='<div class="card"><b>状況ごとの件数</b>';
   ST.forEach(function(s){var c=cnt[s]||0;h+='<div class="row" style="flex-wrap:nowrap;gap:8px"><span class="badge st-'+s+'" style="width:64px;text-align:center">'+s+'</span>'+bar(c,Math.max(1,tot),s==='承諾'?'#1b8a3a':s==='辞退'?'#c33':'#1f6feb')+'<b style="width:36px;text-align:right">'+c+'</b></div>'});
-  h+='<div class="small">接触した件数=「未訪問」「対象外」以外 / 訪問した件数=訪問済・返事待ち・承諾・辞退・保留</div></div>';
+  h+='<div class="small">接触した件数=「未接触」「対象外」以外 / 訪問した件数=訪問済・返事待ち・承諾・辞退・保留</div></div>';
   h+='<div class="card"><b>協賛額ごとの件数(承諾したもの)</b>';
   var mx=Math.max.apply(null,Object.keys(bands).map(function(k){return bands[k]}).concat([1]));
   Object.keys(bands).forEach(function(k){h+='<div class="row" style="flex-wrap:nowrap;gap:8px"><span class="badge" style="width:78px;text-align:center">'+k+'</span>'+bar(bands[k],mx,'#d98a00')+'<b style="width:36px;text-align:right">'+bands[k]+'</b></div>'});
@@ -284,7 +284,7 @@ function renderHist(){
 
 function openEdit(id){
   if(id&&tmpGuard(id))return;
-  var r=id?D.rows.filter(function(x){return x.id===id})[0]:{状況:'未訪問',区分:'不明',確認度:'未確認'};
+  var r=id?D.rows.filter(function(x){return x.id===id})[0]:{状況:'未接触',区分:'不明',確認度:'未確認'};
   var opt=function(a,v){return a.map(function(x){return'<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('')};
   $('sin').innerHTML='<h3>'+(id?esc(r.社名)+' を更新':'訪問先を追加')+'</h3>'
   +(id?'':'<label>社名</label><input type="text" id="f社名">')
@@ -309,11 +309,11 @@ function save(id){
   if(f.承諾額!==undefined){var pv=parseYen(f.承諾額);if(pv!==''&&!(pv>=0)){toast('承諾額を数字で入れてください','ng');return}f.承諾額=pv}
   if(!f.社名&&!id){toast('社名を入れてください');return}
   if(id&&!f.社名)delete f.社名;
-  if(f.面会予定&&f.状況==='未訪問')f.状況='訪問予定';
+  if(f.面会予定&&f.状況==='未接触')f.状況='訪問予定';
   closeS();
   if(id){act({id:id,apply:function(){var r=rowOf(id);Object.keys(f).forEach(function(k){r[k]=f[k]})},send:snd('saveRow',id,f,me),msg:'保存しました'});return}
   var t='tmp'+(++TMP);
-  act({id:null,tmp:t,apply:function(){var r={id:t,状況:'未訪問',確認度:'未確認',削除:false,推定協賛額:'',更新者:me,更新日時:''};Object.keys(f).forEach(function(k){r[k]=f[k]});D.rows.push(r);PIN[t]=1;FLASH[t]=1;OPEN[t]=true;goList()},
+  act({id:null,tmp:t,apply:function(){var r={id:t,状況:'未接触',確認度:'未確認',削除:false,推定協賛額:'',更新者:me,更新日時:''};Object.keys(f).forEach(function(k){r[k]=f[k]});D.rows.push(r);PIN[t]=1;FLASH[t]=1;OPEN[t]=true;goList()},
    after:function(){var e=$('c_'+t);if(e)e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){delete FLASH[t]},2700)},
    send:snd('saveRow',null,f,me),
    done:function(res){var r=rowOf(t);if(r&&res&&res.id){r.id=res.id;PIN[res.id]=1;delete PIN[t];OPEN[res.id]=OPEN[t];delete OPEN[t]}},
