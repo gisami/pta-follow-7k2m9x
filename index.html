@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja"><head><base target="_top"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 画面をGoogleの外に置いても動くよう、google.script.run が無い環境では、データ窓口(Apps Script)へ直接つなぐ */
+(function(){
+  if(window.google&&google.script&&google.script.run)return;
+  var API='https://script.google.com/macros/s/AKfycbxtlynjHxZ0jAUyPOEOZg9ajzwVecI4nO3O_WCdCjQ5Q_Ixr4fFxYjTKXlrmCGg4NMm/exec';
+  function mk(ok,fail){var o={withSuccessHandler:function(f){return mk(f,fail)},withFailureHandler:function(f){return mk(ok,f)}};
+    ['getData','saveRow','setDeleted','setJoin','getHistory'].forEach(function(fn){o[fn]=function(){var a=[].slice.call(arguments);
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),credentials:'omit',redirect:'follow'})
+      .then(function(r){return r.json()}).then(function(j){if(j.ok){if(ok)ok(j.result)}else{if(fail)fail({message:j.error})}})
+      .catch(function(e){if(fail)fail(e)})}});return o}
+  window.google={script:{run:mk(null,null)}};
+})();
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f6f8;color:#222;font-size:16px}
+header{background:#1f6feb;color:#fff;padding:8px 12px}
+header h1{margin:0;font-size:17px}header .s{font-size:12px;opacity:.95}
+.tabs{display:flex;position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid #1f6feb}
+.tab{flex:1;padding:12px 4px;border:0;background:#fff;font-size:16px;color:#555;border-radius:0}
+.tab.on{background:#1f6feb;color:#fff;font-weight:bold}
+html,body{overflow-x:hidden;max-width:100vw}.sub{padding:8px 10px;background:#fff;border-bottom:1px solid #ddd;max-width:100vw;overflow:hidden}.card{max-width:100%}.card .row{min-width:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+.chip{white-space:nowrap;padding:6px 12px;border-radius:16px;border:1px solid #bbb;background:#fff;font-size:14px;color:#333}
+.chip.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sel select{flex:1;min-width:30%;padding:7px;font-size:14px}
+main{padding:10px;max-width:700px;margin:auto;padding-bottom:90px}
+.card{background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:8px;box-shadow:0 1px 3px #0002}.card>summary{list-style:none;display:flex;gap:10px;align-items:center;cursor:pointer;padding:2px 0}.card>summary::-webkit-details-marker{display:none}
+.ic{width:42px;height:42px;border-radius:10px;font-size:19px;font-weight:bold;display:flex;align-items:center;justify-content:center;flex:none}.smt{min-width:0;flex:1}.sm1{font-weight:bold;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sm2{font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sm3{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chev{color:#999;flex:none}.card[open]>summary{border-bottom:1px solid #eee;margin-bottom:6px;padding-bottom:6px}
+.card h3{margin:0 0 4px;font-size:17px}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}
+.badge{font-size:12px;padding:2px 8px;border-radius:10px;background:#e8eef7}
+.warn{background:#fff3cd;color:#7a5b00}.ok{background:#d9f2e1;color:#16622d}.red{background:#f6d3d3;color:#8a1c1c}
+.b-BtoC{background:#ffe3ef;color:#8a1f4b}.b-BtoB{background:#dfe9ff;color:#1f3f8a}.b-両方{background:#e8e0ff;color:#4b2a8a}.b-団体{background:#e6e6e6}
+.e-高{background:#d9f2e1;color:#16622d}.e-中{background:#fff3cd;color:#7a5b00}.e-低{background:#eee;color:#666}.e-不明{background:#f3f3f3;color:#999}
+.st-未訪問{background:#e6e6e6;color:#555}.st-訪問予定{background:#fff3b0;color:#7a5b00}.st-訪問済{background:#cfe3ff;color:#1f4f9a}.st-返事待ち{background:#ffd9a0;color:#8a4b00}.st-承諾{background:#bdeccb;color:#145a2a}.st-辞退{background:#f3c4c4;color:#8a1c1c}.st-保留{background:#e3d6f7;color:#4b2a8a}.st-対象外{background:#ddd;color:#888}
+.day{font-weight:bold;margin:14px 2px 6px;color:#1f6feb}.day.today{color:#c33}
+.when{font-size:18px;font-weight:bold;color:#1f6feb}
+button,select,input,textarea{font:inherit}
+button{padding:9px 12px;border-radius:8px;border:1px solid #1f6feb;background:#fff;color:#1f6feb}
+button.p{background:#1f6feb;color:#fff}button.d{border-color:#c33;color:#c33}button.o{background:#e6f6ea;border-color:#1b8a3a;color:#1b8a3a}button.o.on{background:#1b8a3a;color:#fff}
+button.t{border-color:#d98a00;color:#9a6200;background:#fff8e6}button.t.on{background:#d98a00;color:#fff}
+details{margin-top:6px}summary{padding:6px 0;color:#1f6feb}
+a.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:#e8f0fe;color:#1a4fbf;text-decoration:none;margin:2px 4px 2px 0}
+label{display:block;font-size:13px;color:#555;margin-top:8px}
+input[type=text],input[type=datetime-local],select,textarea{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;background:#fff}
+.q{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font-size:16px;margin-bottom:6px}
+textarea{min-height:70px}.stsel{padding:6px;border-radius:8px;border:1px solid #bbb;font-size:15px}
+.fab{position:fixed;right:14px;bottom:14px;border-radius:28px;padding:14px 18px;box-shadow:0 2px 8px #0005;z-index:6}
+.sheet{position:fixed;inset:0;background:#0007;z-index:10;display:none}.sheet .in{position:absolute;inset:5% 4% auto 4%;max-height:90%;overflow:auto;background:#fff;border-radius:14px;padding:14px;max-width:640px;margin:auto}
+.small{font-size:13px;color:#666}.note{font-size:14px;color:#444;white-space:pre-wrap;background:#fafafa;border-radius:8px;padding:6px 8px;margin:4px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;background:#222;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:20}
+</style></head><body>
+<header><h1>協賛フォロー <small id="who"></small> <button onclick="rename()" style="padding:2px 8px;font-size:12px">名前変更</button></h1><div class="s"><span id="sum"></span></div><div class="s"><button onclick="load(true,true)" style="padding:3px 10px;font-size:13px">🔄 最新にする</button> <span id="ts">取得中…</span></div></header>
+<div class="tabs"><button class="tab on" id="tab-sch" onclick="setTab('sch')">📅 予定</button><button class="tab" id="tab-list" onclick="setTab('list')">🏢 訪問先リスト</button><button class="tab" id="tab-hist" onclick="setTab('hist')">🕘 履歴</button></div>
+<div class="sub" id="sub"></div>
+<main id="list">読み込み中…</main>
+<button class="fab p" onclick="openEdit()">＋ 訪問先を追加</button>
+<div class="sheet" id="sheet"><div class="in" id="sin"></div></div><div id="toast"></div>
+<script>
+var ST=['未訪問','訪問予定','訪問済','返事待ち','承諾','辞退','保留','対象外'];
+var IC={'未訪問':'未','訪問予定':'訪','訪問済':'済','返事待ち':'待','承諾':'◎','辞退':'×','保留':'保','対象外':'外'};
+var CATS=['建設・住宅・設備','製造・工場','運輸・物流','飲食・食品','自動車・燃料','小売・サービス','医療・福祉','教育・保育','金融','士業・専門職','団体・組合','宗教','メディア・情報','警備・その他','不明'];
+var LV=['高','中','低','不明'],CUS=['BtoC','BtoB','両方','団体','不明'];
+var SORT0='おすすめ順';
+function done(r){return r.状況==='対象外'?2:(r.状況==='辞退'||r.状況==='承諾'||r.状況==='訪問済')?1:0}
+function fit(r){return score(r)+(r.顧客==='BtoC'?2:r.顧客==='両方'?1:0)}
+function arank(r){var a=area(r);return a.indexOf('交野市 星田')===0?0:a.indexOf('交野市')===0?1:a==='住所未確認'?3:2}
+function pt(v){return{'高':3,'中':2,'低':1}[v]||0}
+function score(r){return pt(r.広告効果)+pt(r.仕事見込み)+pt(r.イメージ)}
+var me='';try{me=localStorage.getItem('pta_name')||''}catch(e){}
+var D={rows:[],joins:{}},HIST=[],last='',tab='sch',busy=false;
+var F={cus:'すべて',t1:false,t2:false,t3:false,st:'すべて',own:'すべて',area:'すべて',cat:'すべて',sort:'おすすめ順',q:'',who:'全員',past:false};
+var OPEN={};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},2200)}
+function ask(){if(me){$('who').textContent='('+me+'さん)';return}nameForm('はじめに、お名前(ニックネーム可)を入れてください。変更履歴や「一緒に行く」に表示されます。',false)}
+function nameForm(msg,cancel){$('sin').innerHTML='<h3>お名前</h3><p class="small">'+msg+'</p><input type="text" id="fname" value="'+esc(me)+'" placeholder="例: 元気"><div class="row" style="margin-top:12px"><button class="p" onclick="setName()">決定</button>'+(cancel?'<button onclick="closeS()">キャンセル</button>':'')+'</div>';$('sheet').style.display='block'}
+function setName(){var n=$('fname').value.trim().slice(0,20);if(!n){toast('名前を入れてください');return}me=n;try{localStorage.setItem('pta_name',me)}catch(e){}$('who').textContent='('+me+'さん)';closeS();render()}
+function rename(){nameForm('お名前を変えられます。',true)}
+function yen(n){return n?(n/10000)+'万円':'—'}
+function pd(s){if(!s)return null;var d=new Date(s);return isNaN(d)?null:d}
+function fmtT(d){return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function fmtD(d){return(d.getMonth()+1)+'/'+d.getDate()+'('+'日月火水木金土'[d.getDay()]+')'}
+function owners(r){return String(r.担当者||'').split(/[、,]/).map(function(x){return x.trim()}).filter(Boolean)}
+function area(r){var a=String(r.住所||'').replace(/\(〒.*\)/,'').replace(/^〒?\d{3}-\d{4}\s*/,'').replace(/^大阪府/,'').trim();if(!a)return'住所未確認';var m=a.match(/^(.+?[市区町村])(.*)/);if(!m)return'その他';if(m[1]==='交野市'){var t=m[2].match(/^([^\d０-９丁]+)/);return'交野市 '+(t?t[1].trim().replace(/[東西南北一二三四五六七八九]+$/,''):'')}return m[1]}
+function stamp(ok){var d=new Date(),t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);$('ts').textContent=ok?'最終更新 '+t+'(自動で15秒ごと)':'⚠最新を取得できません('+t+')。通信を確認して「最新にする」を押してください'}
+function load(force,manual){if(busy&&!force)return;google.script.run.withSuccessHandler(function(r){var j=JSON.stringify(r.rows)+JSON.stringify(r.joins);stamp(true);if(manual)toast('最新にしました');if(j!==last||force){last=j;D=r;render()}}).withFailureHandler(function(){stamp(false)}).getData()}
+function refreshIfIdle(){if($('sheet').style.display!=='block'&&tab!=='hist')load()}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshIfIdle()});
+window.addEventListener('focus',refreshIfIdle);window.addEventListener('pageshow',refreshIfIdle);window.addEventListener('online',refreshIfIdle);
+function setTab(t){tab=t;['sch','list','hist'].forEach(function(x){$('tab-'+x).className='tab'+(x===t?' on':'')});if(t==='hist')google.script.run.withSuccessHandler(function(h){HIST=h;render()}).getHistory(80);else render()}
+function people(){var s={};s[me]=1;D.rows.forEach(function(r){owners(r).forEach(function(n){s[n]=1})});Object.keys(D.joins).forEach(function(k){D.joins[k].forEach(function(j){s[j.n]=1})});return Object.keys(s)}
+function involved(r,n){return owners(r).indexOf(n)>=0||(D.joins[r.id]||[]).some(function(j){return j.n===n})}
+function chips(arr,key,cur){return'<div class="chips">'+arr.map(function(f){return'<button class="chip '+(f===cur?'on':'')+'" onclick="F.'+key+'=\''+f.replace(/'/g,"\\'")+'\';render()">'+esc(f)+'</button>'}).join('')+'</div>'}
+function sel(key,arr,cur,lab){return'<select onchange="F.'+key+'=this.value;render()">'+arr.map(function(a){return'<option value="'+esc(a)+'"'+(a===cur?' selected':'')+'>'+lab+esc(a)+'</option>'}).join('')+'</select>'}
+function render(){
+  var rows=D.rows.filter(function(r){return !r.削除});
+  var cnt={};ST.forEach(function(s){cnt[s]=0});rows.forEach(function(r){cnt[r.状況]=(cnt[r.状況]||0)+1});
+  var tot=rows.filter(function(r){return r.状況!=='対象外'}).length,money=0;rows.forEach(function(r){if(r.状況==='承諾')money+=Number(r.推定協賛額)||0});
+  $('sum').textContent='全'+tot+'件 ・ 訪問済'+cnt['訪問済']+' ・ 承諾'+cnt['承諾']+' ・ 予定'+cnt['訪問予定']+' ・ 未訪問'+cnt['未訪問'];
+  if(tab==='sch')return renderSch(rows);
+  if(tab==='hist'){$('sub').innerHTML='';$('list').innerHTML='<p class="small">間違えたら、スプレッドシートの「履歴」と「ファイル→版の履歴」から元に戻せます。</p>'+HIST.map(function(x){return'<div class="small" style="border-bottom:1px solid #eee;padding:5px 0">'+esc(x[0])+' <b>'+esc(x[1])+'</b> '+esc(x[2])+' '+esc(x[4])+(x[5]?' ['+esc(x[5])+'] '+esc(x[6])+' → '+esc(x[7]):'')+'</div>'}).join('');return}
+  renderList(rows,cnt)}
+function renderSch(rows){
+  var ppl=['全員','自分'].concat(people().filter(function(n){return n!==me}));
+  $('sub').innerHTML='<div class="small">誰の予定?(担当者・同行者でしぼる)</div>'+chips(ppl,'who',F.who)
+   +'<div class="row"><button class="chip '+(F.past?'on':'')+'" onclick="F.past=!F.past;render()">過去の予定も見る</button></div>';
+  var who=F.who==='自分'?me:F.who,today=new Date();today.setHours(0,0,0,0);
+  var L=rows.filter(function(r){var d=pd(r.面会予定);if(!d)return false;if(!F.past&&d<today)return false;if(F.past&&d>=today)return false;if(who!=='全員'&&!involved(r,who))return false;return true});
+  L.sort(function(a,b){return F.past?String(b.面会予定).localeCompare(String(a.面会予定)):String(a.面会予定).localeCompare(String(b.面会予定))});
+  var h='',day='';
+  L.forEach(function(r){var d=pd(r.面会予定),k=fmtD(d);if(k!==day){day=k;var isT=d.toDateString()===new Date().toDateString();h+='<div class="day'+(isT?' today':'')+'">'+(isT?'★今日 ':'')+k+'</div>'}h+=card(r,true)});
+  $('list').innerHTML=h||'<p class="small">'+(F.past?'過去の予定はありません':'これからの予定はまだありません。「訪問先リスト」から面会予定日時を入れてください。')+'</p>'}
+function renderList(rows,cnt){
+  var ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sub')&&$('sub').innerHTML){renderListBody();return}
+  var areas=['すべて'],cats=['すべて'];rows.forEach(function(r){var a=area(r);if(areas.indexOf(a)<0)areas.push(a);if(cats.indexOf(r.区分)<0&&r.区分)cats.push(r.区分)});
+  areas=['すべて'].concat(areas.slice(1).sort());
+  var own=['すべて','担当なし'].concat(people());var cus=['すべて'].concat(CUS);
+  var sts=['すべて'].concat(ST).concat(['削除済']);
+  var sorts=['おすすめ順','コラボ見込みが高い順','仕事につながる順','町内広告が効く順','イメージUPが大きい順','顧客別(BtoC先)','協賛額が高い順','エリア順','業種順','担当者順','面会予定が近い順','更新が新しい順','社名順'];
+  $('sub').innerHTML='<input class="q" id="q" type="search" placeholder="社名・住所・電話・業種・メモで探す(一部だけでOK)" value="'+esc(F.q)+'" oninput="F.q=this.value;renderListBody()">'
+   +'<div class="row"><button class="p" style="background:#d33" onclick="resetF()">✕ 絞り込みを全部解除</button></div>'+'<div class="chips">'+sts.map(function(f){return'<button class="chip '+(f===F.st?'on':'')+'" onclick="F.st=\''+f+'\';render()">'+f+(cnt[f]!==undefined?' '+cnt[f]:'')+'</button>'}).join('')+'</div>'
+   +'<div class="row"><button class="chip '+(F.t2?'on':'')+'" onclick="F.t2=!F.t2;render()">💼仕事につながりそう</button><button class="chip '+(F.t1?'on':'')+'" onclick="F.t1=!F.t1;render()">📣町内広告向き</button><button class="chip '+(F.t3?'on':'')+'" onclick="F.t3=!F.t3;render()">✨イメージUP</button></div>'
+   +'<div class="sel">'+sel('cus',cus,F.cus,'顧客:')+sel('own',own,F.own,'担当:')+sel('area',areas,F.area,'エリア:')+sel('cat',['すべて'].concat(CATS),F.cat,'業種:')+sel('sort',sorts,F.sort,'並び:')+'</div>'+(F.sort!=='おすすめ順'?'<div class="row"><button class="p" onclick="F.sort=SORT0;render()">★ おすすめ順に戻す</button></div>':'<div class="small" style="margin-top:4px">★おすすめ順 = ①にぎフェスの協賛額が多い → ②仕事・広告・イメージ・BtoCの見込みが高い → ③星田エリアを最優先 → 交野市内の地域順(済・辞退・対象外は下へ)</div>');
+  renderListBody()}
+function nq(t){return String(t==null?'':t).normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96)}).replace(/[\s　]+/g,' ').trim()}
+function filtOn(){return F.st!=='すべて'||F.own!=='すべて'||F.area!=='すべて'||F.cat!=='すべて'||F.cus!=='すべて'||F.t1||F.t2||F.t3||F.q.trim()!==''||F.sort!==SORT0}
+function resetF(){F.st='すべて';F.own='すべて';F.area='すべて';F.cat='すべて';F.cus='すべて';F.t1=F.t2=F.t3=false;F.q='';F.sort=SORT0;render()}
+function renderListBody(){
+  var qs=nq(F.q).split(' ').filter(Boolean),L=D.rows.filter(function(r){
+    if(F.st==='削除済')return r.削除; if(r.削除)return false;
+    if(ST.indexOf(F.st)>=0&&r.状況!==F.st)return false;
+    if(F.own==='担当なし'&&owners(r).length)return false;
+    if(F.own!=='すべて'&&F.own!=='担当なし'&&owners(r).indexOf(F.own)<0)return false;
+    if(F.area!=='すべて'&&area(r)!==F.area)return false;
+    if(F.cat!=='すべて'&&r.区分!==F.cat)return false;
+    if(F.cus!=='すべて'&&r.顧客!==F.cus)return false;
+    if(F.t1&&r.広告効果!=='高')return false;if(F.t2&&r.仕事見込み!=='高')return false;if(F.t3&&r.イメージ!=='高')return false;
+    if(qs.length){var hay=nq([r.社名,r.住所,r.電話,r.区分,r.事業内容,r.顧客,r.結果メモ,r.備考,r.担当者].join(' '));for(var qi=0;qi<qs.length;qi++)if(hay.indexOf(qs[qi])<0)return false}return true});
+  var cmp={'おすすめ順':function(a,b){return(done(a)-done(b))||((b.推定協賛額||0)-(a.推定協賛額||0))||(fit(b)-fit(a))||(arank(a)-arank(b))||area(a).localeCompare(area(b),'ja')||String(a.社名).localeCompare(String(b.社名),'ja')},
+   '協賛額が高い順':function(a,b){return(b.推定協賛額||0)-(a.推定協賛額||0)},'エリア順':function(a,b){return(arank(a)-arank(b))||area(a).localeCompare(area(b),'ja')},'業種順':function(a,b){return CATS.indexOf(a.区分)-CATS.indexOf(b.区分)},'コラボ見込みが高い順':function(a,b){return(score(b)-score(a))||((b.推定協賛額||0)-(a.推定協賛額||0))},'仕事につながる順':function(a,b){return(pt(b.仕事見込み)-pt(a.仕事見込み))||(score(b)-score(a))},'町内広告が効く順':function(a,b){return(pt(b.広告効果)-pt(a.広告効果))||(score(b)-score(a))},'イメージUPが大きい順':function(a,b){return(pt(b.イメージ)-pt(a.イメージ))||(score(b)-score(a))},'顧客別(BtoC先)':function(a,b){var o={BtoC:0,'両方':1,BtoB:2,'団体':3,'不明':4};return((o[a.顧客]==null?5:o[a.顧客])-(o[b.顧客]==null?5:o[b.顧客]))||(score(b)-score(a))},
+   '担当者順':function(a,b){return String(a.担当者||'~').localeCompare(String(b.担当者||'~'))},'面会予定が近い順':function(a,b){return String(a.面会予定||'9').localeCompare(String(b.面会予定||'9'))},
+   '更新が新しい順':function(a,b){return String(b.更新日時).localeCompare(String(a.更新日時))},'社名順':function(a,b){return String(a.社名).localeCompare(String(b.社名),'ja')}}[F.sort];
+  L.sort(cmp);
+  $('list').innerHTML='<div class="small" style="margin-bottom:6px">'+L.length+'件</div>'+(L.map(function(r){return card(r,false)}).join('')||'<p class="small">該当なし</p>')}
+function btns(r){var j=(D.joins[r.id]||[]).filter(function(x){return x.n===me})[0],k=j?j.k:'',id=r.id;
+  return'<button class="o '+(k==='○'?'on':'')+'" onclick="join(\''+id+'\',\''+(k==='○'?'':'○')+'\')">'+(k==='○'?'✓ 行く':'🙋 一緒に行く')+'</button>'
+   +'<button class="t '+(k==='△'?'on':'')+'" onclick="join(\''+id+'\',\''+(k==='△'?'':'△')+'\')">'+(k==='△'?'✓ △行けたら':'△ 行けたら行く')+'</button>'}
+function calLink(r){var d=pd(r.面会予定);if(!d)return'';function f(x){return x.getFullYear()+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)+'T'+('0'+x.getHours()).slice(-2)+('0'+x.getMinutes()).slice(-2)+'00'}
+  var e=new Date(d.getTime()+3600000);return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('協賛訪問: '+r.社名)+'&dates='+f(d)+'/'+f(e)+'&location='+encodeURIComponent(String(r.住所||'').replace(/\(〒.*\)/,''))+'&details='+encodeURIComponent('にぎフェス2026協賛フォロー')}
+function loc(r){var a=String(r.住所||'').replace(/\(〒.*\)/,'').replace(/^〒?\d{3}-\d{4}\s*/,'').replace(/^大阪府/,'').trim();if(!a)return'住所未確認';var m=a.match(/^(.+?[市区町村])(.*)$/);if(!m)return a.slice(0,8);var c=m[1],t=m[2];
+  var q=t.match(/^([^\d０-９]+?)(\d+)/);if(c==='交野市')return q?q[1].replace(/丁$/,'')+(+q[2]<=9?q[2]+'丁目':''):(t.slice(0,6)||'交野市');
+  return c+(q?q[1].replace(/丁$/,''):t.slice(0,4))}
+function biz(r){var b=String(r.事業内容||'').replace(/[((].*[))]/,'').trim();return(!b||/^不明/.test(b))?'業種不明':b}
+function lvc(v){return v==='高'?'ok':v==='低'?'':'warn2'}
+function prof(r){if(!r.事業内容&&!r.顧客)return'<div class="small">事業内容: 未入力</div>';
+  var q=r.事業確度==='確実'?'':'<span class="badge warn">'+(r.事業確度==='不明'?'事業不明':'推定')+'</span>';
+  return'<div class="row"><span class="small">🏷 '+esc(r.事業内容)+'</span>'+q+'</div><div class="row"><span class="badge b-'+esc(r.顧客)+'">'+esc(r.顧客||'—')+'</span>'
+   +'<span class="badge e-'+esc(r.広告効果)+'">📣広告 '+esc(r.広告効果||'—')+'</span><span class="badge e-'+esc(r.仕事見込み)+'">💼仕事 '+esc(r.仕事見込み||'—')+'</span><span class="badge e-'+esc(r.イメージ)+'">✨イメージ '+esc(r.イメージ||'—')+'</span></div>'}
+function card(r,sch){
+  var js=D.joins[r.id]||[],id=r.id,d=pd(r.面会予定),ow=owners(r),mineOwn=ow.indexOf(me)>=0;
+  var ok=js.filter(function(x){return x.k!=='△'}).map(function(x){return x.n}),mb=js.filter(function(x){return x.k==='△'}).map(function(x){return x.n});
+  var unk=(!r.電話||!r.住所||r.確認度!=='確実');
+  var h='<details class="card"'+(OPEN[id]?' open':'')+' ontoggle="OPEN[\''+id+'\']=this.open"><summary><span class="ic st-'+esc(r.状況)+'">'+(IC[r.状況]||'?')+'</span><div class="smt"><div class="sm1">'+esc(r.社名)+'</div><div class="sm2">'+esc(loc(r))+'・'+esc(biz(r))+'・にフ'+(r.推定協賛額?(r.推定協賛額/10000)+'万':'—')+'</div><div class="sm3">'
+   +(d?'📅'+fmtD(d)+' '+fmtT(d)+(d<new Date()&&r.状況==='訪問予定'?' ⚠結果未入力':'')+' ':'')+'👤'+(ow.length?esc(ow.join('、')):'担当未定')+(js.length?' 🙋'+ok.length+(mb.length?'△'+mb.length:''):'')+(unk?' ⚠電話/住所要確認':'')+'</div></div><span class="chev">▾</span></summary>'
+  +prof(r)+'<div class="row"><select class="stsel st-'+esc(r.状況)+'" onchange="setSt(\''+id+'\',this.value)">'+ST.map(function(s){return'<option'+(s===r.状況?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'
+   +'<span class="badge">にぎフェス2026 '+yen(r.推定協賛額)+'(推定)</span><span class="badge">'+esc(r.区分)+'</span><span class="badge">'+esc(area(r))+'</span>'
+   +(unk?'<span class="badge warn">電話/住所 '+(!r.電話&&!r.住所?'未確認':'要確認')+'</span>':'<span class="badge ok">確認済</span>')+'</div>';
+  h+='<div class="small">担当: '+(ow.length?'<b>'+esc(ow.join('、'))+'</b>':'<span style="color:#c33">まだ決まっていません</span>')+' <button style="padding:2px 8px;font-size:12px" onclick="own(\''+id+'\')">'+(mineOwn?'担当をやめる':'私が担当する')+'</button></div>';
+  if(d||js.length){h+='<div class="row">'+btns(r)+'</div>'}
+  if(js.length)h+='<div class="small">○行く: '+(ok.length?esc(ok.join('、')):'なし')+(mb.length?' ／ △行けたら: '+esc(mb.join('、')):'')+'</div>';
+  else if(d)h+='<div class="small">まだ誰も参加表明していません</div>';
+  if(r.結果メモ)h+='<div class="note">📝 '+esc(r.結果メモ)+'</div>';
+  h+='<div>';
+  h+='<div>'+(r.電話?'<a class="btn" href="tel:'+esc(String(r.電話).replace(/[^0-9+]/g,''))+'">📞 '+esc(r.電話)+'</a>':'<span class="badge warn">電話 未確認</span>')+'</div>';
+  h+='<div>'+(r.住所?'<a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(String(r.住所).replace(/\(〒.*\)/,''))+'">📍 '+esc(r.住所)+'</a>':'<span class="badge warn">住所 未確認</span>')+'</div>';
+  if(d)h+='<div><a class="btn" target="_blank" href="'+calLink(r)+'">📅 自分のカレンダーに入れる</a></div>';
+  if(r.備考)h+='<div class="note">備考: '+esc(r.備考)+'</div>';
+  if(r.出典URL)h+='<div class="small">出典: '+String(r.出典URL).split(/\s*;\s*/).map(function(u){return'<a target="_blank" href="'+esc(u)+'">'+esc(u.slice(0,40))+'</a>'}).join(' ')+'</div>';
+  h+='<div class="small">最終更新: '+esc(r.更新者||'—')+' '+esc(r.更新日時||'')+'</div></div>';
+  h+='<div class="row"><button class="p" onclick="openEdit(\''+id+'\')">予定・結果メモを入力</button>'
+   +(r.削除?'<button onclick="del(\''+id+'\',false)">元に戻す</button>':'<button class="d" onclick="del(\''+id+'\',true)">削除</button>')+'</div></details>';
+  return h}
+function call(fn,okmsg){busy=true;fn.withSuccessHandler(function(){busy=false;if(okmsg)toast(okmsg);load(true)}).withFailureHandler(function(){busy=false;toast('うまくいきませんでした。もう一度お試しください')})}
+function join(id,k){call(google.script.run).setJoin(id,me,k)}
+function setSt(id,v){call(google.script.run,'状況を「'+v+'」にしました').saveRow(id,{状況:v},me)}
+function own(id){var r=D.rows.filter(function(x){return x.id===id})[0],o=owners(r),i=o.indexOf(me);if(i>=0)o.splice(i,1);else o.push(me);call(google.script.run,'担当を更新しました').saveRow(id,{担当者:o.join('、')},me)}
+function del(id,f){if(f){$('sin').innerHTML='<h3>削除しますか?</h3><p class="small">「訪問先リスト→削除済」からいつでも元に戻せます。</p><div class="row"><button class="d" data-i="'+id+'" onclick="closeS();del2(this.dataset.i,true)">削除する</button><button onclick="closeS()">やめる</button></div>';$('sheet').style.display='block'}else del2(id,false)}
+function del2(id,f){call(google.script.run,f?'削除しました':'元に戻しました').setDeleted(id,f,me)}
+function openEdit(id){
+  var r=id?D.rows.filter(function(x){return x.id===id})[0]:{状況:'未訪問',区分:'不明',確認度:'未確認'};
+  var opt=function(a,v){return a.map(function(x){return'<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('')};
+  $('sin').innerHTML='<h3>'+(id?esc(r.社名)+' を更新':'訪問先を追加')+'</h3>'
+  +(id?'':'<label>社名</label><input type="text" id="f社名">')
+  +'<label>面会予定日時(空欄なら未定)</label><input type="datetime-local" id="f面会予定" value="'+esc(r.面会予定||'')+'">'
+  +'<label>状況</label><select id="f状況">'+opt(ST,r.状況)+'</select>'
+  +'<label>結果メモ(訪問の結果・次にやること。暗証番号などは書かない)</label><textarea id="f結果メモ">'+esc(r.結果メモ||'')+'</textarea>'
+  +'<label>担当者(複数は「、」で区切る)</label><input type="text" id="f担当者" value="'+esc(r.担当者||'')+'">'
+  +'<details><summary>社名・電話・住所などを直す</summary>'
+  +(id?'<label>社名</label><input type="text" id="f社名" value="'+esc(r.社名)+'">':'')
+  +'<label>電話</label><input type="text" id="f電話" inputmode="tel" value="'+esc(r.電話||'')+'">'
+  +'<label>住所</label><input type="text" id="f住所" value="'+esc(r.住所||'')+'">'
+  +'<label>業種</label><select id="f区分">'+opt(CATS,r.区分)+'</select>'+'<label>事業内容(何の仕事がメインか)</label><input type="text" id="f事業内容" value="'+esc(r.事業内容||'')+'">'+'<label>顧客</label><select id="f顧客">'+opt(CUS,r.顧客||'不明')+'</select>'+'<label>町内広告の効果</label><select id="f広告効果">'+opt(LV,r.広告効果||'不明')+'</select>'+'<label>仕事につながる見込み</label><select id="f仕事見込み">'+opt(LV,r.仕事見込み||'不明')+'</select>'+'<label>イメージ向上</label><select id="fイメージ">'+opt(LV,r.イメージ||'不明')+'</select>'+'<label>事業内容の確度</label><select id="f事業確度">'+opt(['確実','推定','不明'],r.事業確度||'不明')+'</select>'
+  +'<label>電話・住所の確認度</label><select id="f確認度">'+opt(['確実','要確認','未確認','対象外'],r.確認度)+'</select>'
+  +'<label>備考</label><textarea id="f備考">'+esc(r.備考||'')+'</textarea></details>'
+  +'<div class="row" style="margin-top:12px"><button class="p" onclick="save(\''+(id||'')+'\')">保存</button><button onclick="closeS()">キャンセル</button></div>';
+  $('sheet').style.display='block'}
+function closeS(){$('sheet').style.display='none'}
+function save(id){
+  var f={},ks=['社名','状況','面会予定','結果メモ','担当者','電話','住所','区分','確認度','備考','事業内容','顧客','広告効果','仕事見込み','イメージ','事業確度'];
+  ks.forEach(function(k){var e=$('f'+k);if(e)f[k]=e.value.trim()});
+  if(!f.社名&&!id){toast('社名を入れてください');return}
+  if(id&&!f.社名)delete f.社名;
+  if(f.面会予定&&f.状況==='未訪問')f.状況='訪問予定';
+  closeS();call(google.script.run,'保存しました').saveRow(id||null,f,me)}
+ask();load(true);setInterval(refreshIfIdle,15000);
+</script></body></html>
