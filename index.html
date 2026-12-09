@@ -75,7 +75,7 @@ function pt(v){return{'高':3,'中':2,'低':1}[v]||0}
 function score(r){return pt(r.広告効果)+pt(r.仕事見込み)+pt(r.イメージ)}
 var me='';try{me=localStorage.getItem('pta_name')||''}catch(e){}
 var D={rows:[],joins:{}},HIST=[],last='',tab='sch',busy=false;
-var F={cus:'すべて',t1:false,t2:false,t3:false,st:'すべて',own:'すべて',area:'すべて',cat:'すべて',sort:'おすすめ順',q:'',who:'全員',past:false};
+var F={cus:'すべて',t1:false,t2:false,t3:false,st:'すべて',own:'すべて',area:'すべて',cat:'すべて',sort:'おすすめ順',q:'',who:'全員',dwho:'全員',past:false};
 var OPEN={};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -240,7 +240,8 @@ function amt(r){var a=r.承諾額;if(a===''||a==null)return null;a=Number(a);ret
 function fy(n){n=Math.round(n||0);return n>=10000?(n%10000?n.toLocaleString():(n/10000)+'万')+'円':n.toLocaleString()+'円'}
 function tgt(){var t=Number(D.target);return t>0?t:TARGET0}
 function renderDash(rows){
-  $('sub').innerHTML='';
+  $('sub').innerHTML='<div class="small">だれの分?(担当者・同行者でしぼる)</div>'+chips(['全員','自分'],'dwho',F.dwho);
+  if(F.dwho==='自分')rows=rows.filter(function(r){return involved(r,me)});
   var T=tgt(),cnt={};ST.forEach(function(s){cnt[s]=0});rows.forEach(function(r){cnt[r.状況]=(cnt[r.状況]||0)+1});
   var acc=rows.filter(function(r){return r.状況==='承諾'}),sum=0,noAmt=0,bands={'〜1万円':0,'〜3万円':0,'〜5万円':0,'〜10万円':0,'10万円超':0,'金額未入力':0};
   acc.forEach(function(r){var a=amt(r);if(a==null){noAmt++;bands['金額未入力']++;sum+=Number(r.推定協賛額)||0;return}sum+=a;bands[a<=10000?'〜1万円':a<=30000?'〜3万円':a<=50000?'〜5万円':a<=100000?'〜10万円':'10万円超']++});
@@ -250,7 +251,7 @@ function renderDash(rows){
   var pct=Math.round(sum/T*1000)/10,w=Math.min(100,pct),left=Math.max(0,T-sum);
   var box=function(n,l,c){return'<div style="flex:1 1 30%;min-width:90px;background:#fff;border-radius:12px;padding:10px 6px;text-align:center;box-shadow:0 1px 3px #0002"><div style="font-size:24px;font-weight:bold;color:'+(c||'#1f6feb')+'">'+n+'</div><div class="small">'+l+'</div></div>'};
   var bar=function(n,max,col){return'<div style="background:#eee;border-radius:6px;height:14px;flex:1"><div style="background:'+col+';height:14px;border-radius:6px;width:'+(max?Math.round(n/max*100):0)+'%"></div></div>'};
-  var h='<div class="card" style="padding:14px"><div class="small">協賛の目標 <b>'+fy(T)+'</b> <button style="padding:2px 8px;font-size:12px" onclick="editTarget()">目標を変える</button></div>'
+  var h='<div class="card" style="padding:14px"><div class="small">'+(F.dwho==='自分'?'<b style="color:#c60">自分('+esc(me)+'さん)が担当・同行している分だけの数字です</b><br>':'')+'協賛の目標 <b>'+fy(T)+'</b> <button style="padding:2px 8px;font-size:12px" onclick="editTarget()">目標を変える</button></div>'
    +'<div style="font-size:34px;font-weight:bold;color:'+(pct>=100?'#1b8a3a':'#1f6feb')+';margin:6px 0 0">'+fy(sum)+'<span style="font-size:18px;color:#555"> ('+pct+'%)</span></div>'
    +'<div style="background:#e6e6e6;border-radius:10px;height:24px;margin:8px 0;overflow:hidden"><div style="background:'+(pct>=100?'#1b8a3a':'#1f6feb')+';height:24px;width:'+w+'%;transition:width .5s"></div></div>'
    +'<div>'+(pct>=100?'<b style="color:#1b8a3a">🎉 目標達成!</b>':'あと <b>'+fy(left)+'</b>')+'</div>'
