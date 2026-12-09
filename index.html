@@ -89,14 +89,17 @@ function tmpGuard(id){if(String(id).indexOf('tmp')===0){toast('保存が終わ�
 function snd(fn){var a=[].slice.call(arguments,1);return function(ok,ng){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(ng);r[fn].apply(r,a)}}
 function act(o){
   var id=o.id,row=id&&rowOf(id),bRow=row?JSON.parse(JSON.stringify(row)):null,bJ=id&&D.joins[id]?JSON.parse(JSON.stringify(D.joins[id])):null;
-  o.apply();PEND++;busy=true;render();if(o.after)o.after();toast('保存中…','sv',true);
+  o.apply();PEND++;busy=true;render();if(o.after)o.after();toast(PEND>1?'保存中…(あと'+PEND+'件)':'保存中…','sv',true);
   var fin=function(){PEND--;if(!PEND){busy=false;setTimeout(function(){load()},700)}};
   var fail=function(){
     if(bRow){var i=D.rows.map(function(x){return x.id}).indexOf(id);if(i>=0)D.rows[i]=bRow}
     else if(o.tmp){D.rows=D.rows.filter(function(x){return x.id!==o.tmp});delete PIN[o.tmp]}
     if(id){if(bJ)D.joins[id]=bJ;else delete D.joins[id]}
     fin();render();toast('うまくいきませんでした。元に戻しました。もう一度お試しください','ng')};
-  o.send(function(res){if(res&&res.ok===false){fail();return}if(o.done)o.done(res);fin();render();toast(o.msg||'保存しました','ok')},fail)}
+  SENDQ.push(function(next){o.send(function(res){next();if(res&&res.ok===false){fail();return}if(o.done)o.done(res);fin();render();toast(o.msg||'保存しました','ok')},function(){next();fail()})});
+  pump()}
+var SENDQ=[],SENDING=false;
+function pump(){if(SENDING)return;var f=SENDQ.shift();if(!f)return;SENDING=true;f(function(){SENDING=false;setTimeout(pump,0)})}
 function goList(){F.st='すべて';F.own='すべて';F.area='すべて';F.cat='すべて';F.cus='すべて';F.t1=F.t2=F.t3=false;F.q='';tab='list';['sch','list','hist'].forEach(function(x){$('tab-'+x).className='tab'+(x==='list'?' on':'')})}
 function ask(){if(me){$('who').textContent='('+me+'さん)';return}nameForm('はじめに、お名前(ニックネーム可)を入れてください。変更履歴や「一緒に行く」に表示されます。',false)}
 function nameForm(msg,cancel){$('sin').innerHTML='<h3>お名前</h3><p class="small">'+msg+'</p><input type="text" id="fname" value="'+esc(me)+'" placeholder="例: 元気"><div class="row" style="margin-top:12px"><button class="p" onclick="setName()">決定</button>'+(cancel?'<button onclick="closeS()">キャンセル</button>':'')+'</div>';$('sheet').style.display='block'}
