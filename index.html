@@ -117,15 +117,15 @@ function helpTab(a){var i=$('hos-ios'),d=$('hos-and');i.className='os'+(a?'':' o
 function hgo(i){var e=$('hp-'+i);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function showHelp(){
   var W=BT?'声掛け先':'訪問先';
-  var T=[['📌','だれが行くか決めたい','担当','「この会社は私が行く」と、みんなに伝える機能','<li>「🏢 '+W+'」タブで、会社の名前をタップ</li><li><b>「私が担当する」</b>を押す</li>'],
-   ['📅','いつ行くか、みんなに知らせたい','予定','日時を入れて、みんなの予定に載せる機能','<li>会社を開いて<b>「予定・結果メモを入力」</b></li><li><b>面会予定日時</b>を入れて<b>「保存」</b></li>'],
-   ['🙋','一緒に行きたい・行ける人を集めたい','同席','予定が入った会社に「一緒に行く」を出す機能','<li>予定が入った会社を開く(予定がないと出ません)</li><li><b>「一緒に行く」</b>(行ける)か<b>「△行けたら行く」</b>を押す</li><li>「○行く: 〇〇」で、だれが来るか見える</li>'],
-   ['📣','LINE WORKSで、みんなを誘いたい','みんなを誘う','案内文をつくって、LINE WORKSに送る準備をする機能','<li>会社を開いて<b>「📣 みんなを誘う」</b></li><li><b>LINE WORKS</b>→トークルームを選ぶ</li><li>文が入って止まる。<b>送信は自分で押す</b></li>'],
-   ['👀','みんなの予定を見たい','予定タブ','日付順に、みんなの予定が並ぶ画面','<li>下の<b>「📅 予定」</b>タブを開く</li><li><b>「自分」</b>を押すと、自分の分だけ見える</li>'],
-   ['📱','アプリをすぐ開けるようにしたい','ホーム画面に追加','スマホの画面にアイコンを置く機能(1回だけ)','<div class="seg"><button id="hb-ios" class="on" onclick="helpTab(false)">iPhone</button><button id="hb-and" onclick="helpTab(true)">Android</button></div><div class="os on" id="hos-ios"><ol><li><b>Safari</b>で開く</li><li>下の<b>共有ボタン</b>(□に↑)</li><li><b>「ホーム画面に追加」</b>→<b>「追加」</b></li></ol></div><div class="os" id="hos-and"><ol><li><b>Chrome</b>で開く</li><li>右上の<b>「︙」</b></li><li><b>「ホーム画面に追加」</b>→<b>「追加」</b></li></ol></div>']];
-  var h='<div class="hp"><h3 style="margin:0 0 4px;font-size:19px">❓ 使い方</h3><div class="small">知りたいところを、タップしてください</div><div class="toc">'
+  var T=[['📌','だれが行くか決めたい','担当','','<li>会社をタップ</li><li><b>「私が担当する」</b></li>'],
+   ['📅','いつ行くか知らせたい','予定','','<li><b>「予定・結果メモを入力」</b></li><li>日時を入れて<b>「保存」</b></li>'],
+   ['🙋','一緒に行く人を集めたい','同席','','<li>予定が入った会社に、<b>「一緒に行く」</b>が出る</li><li>押すと、名前が表示される</li>'],
+   ['📣','LINE WORKSで誘いたい','みんなを誘う','','<li><b>「📣 みんなを誘う」</b></li><li>LINE WORKS→トークルームを選ぶ</li><li>送信は自分で押す</li>'],
+   ['👀','みんなの予定を見たい','予定タブ','','<li><b>「📅 予定」</b>タブ</li><li><b>「自分」</b>で自分の分だけ</li>'],
+   ['📱','すぐ開けるようにしたい','ホーム画面に追加','','<div class="seg"><button id="hb-ios" class="on" onclick="helpTab(false)">iPhone</button><button id="hb-and" onclick="helpTab(true)">Android</button></div><div class="os on" id="hos-ios"><ol><li>Safariで開く</li><li>下の共有ボタン(□に↑)</li><li><b>「ホーム画面に追加」</b></li></ol></div><div class="os" id="hos-and"><ol><li>Chromeで開く</li><li>右上の「︙」</li><li><b>「ホーム画面に追加」</b></li></ol></div>']];
+  var h='<div class="hp"><h3 style="margin:0 0 4px;font-size:19px">❓ 使い方</h3><div class="toc">'
    +T.map(function(t,i){return'<button onclick="hgo('+i+')">'+t[0]+' '+t[1]+'</button>'}).join('')+'</div>';
-  T.forEach(function(t,i){h+='<div class="hs" id="hp-'+i+'"><div class="ht">'+t[0]+' '+t[1]+'</div><div class="hk">→ 「'+t[2]+'」</div><div class="hd">'+t[3]+'</div><div class="hh">使い方</div>'+(i===5?t[4]:'<ol>'+t[4]+'</ol>')+'</div>'});
+  T.forEach(function(t,i){h+='<div class="hs" id="hp-'+i+'"><div class="ht">'+t[0]+' '+t[1]+'</div><div class="hk">→ 「'+t[2]+'」</div>'+(i===5?t[4]:'<ol>'+t[4]+'</ol>')+'</div>'});
   h+='<div class="row" style="margin-top:12px"><button class="p" style="width:100%;padding:13px" onclick="helpDone()">わかった</button></div></div>';
   $('sin').innerHTML=h;$('sheet').style.display='block';if(/Android/i.test(navigator.userAgent))helpTab(true)}
 function helpDone(){try{localStorage.setItem('pta_help','1')}catch(e){}closeS()}
