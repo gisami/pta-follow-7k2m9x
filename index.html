@@ -38,7 +38,7 @@ main{padding:10px;max-width:700px;margin:auto;padding-bottom:90px}
 .st-未接触{background:#e6e6e6;color:#555}.st-訪問予定{background:#fff3b0;color:#7a5b00}.st-訪問済{background:#cfe3ff;color:#1f4f9a}.st-返事待ち{background:#ffd9a0;color:#8a4b00}.st-承諾{background:#bdeccb;color:#145a2a}.st-辞退{background:#f3c4c4;color:#8a1c1c}.st-保留{background:#e3d6f7;color:#4b2a8a}.st-対象外{background:#ddd;color:#888}
 .st-声掛け済み{background:#cfe3ff;color:#1f4f9a}.st-出店決定{background:#bdeccb;color:#145a2a}
 .top{display:flex;gap:8px;align-items:flex-start}.top h1{flex:1;min-width:0}.mode{display:flex;flex:none;border-radius:16px;overflow:hidden;border:1px solid #fffa}.mode button{border:0;border-radius:0;padding:5px 11px;font-size:13px;background:transparent;color:#fff}.mode button.on{background:#fff;color:#1f6feb;font-weight:bold}
-.hp h3{margin:16px 0 6px;font-size:17px}.hp ol{margin:4px 0 4px 20px;padding:0}.hp li{margin:5px 0}.hp .k{background:#fff3b0;padding:0 3px;border-radius:3px;font-weight:bold}.hp .box{background:#fffbe6;border:2px solid #f5c400;border-radius:10px;padding:8px 12px;margin:8px 0}.hp .seg{display:flex;gap:8px;margin:8px 0}.hp .seg button{flex:1;padding:10px 4px;font-weight:bold}.hp .seg button.on{background:#1f6feb;color:#fff}.hp .os{display:none;background:#f3f6fa;border-radius:10px;padding:6px 10px}.hp .os.on{display:block}
+.hp .toc{display:flex;flex-direction:column;gap:6px;margin:10px 0 6px}.hp .toc button{text-align:left;padding:11px 12px;font-size:15px;font-weight:bold;background:#eef4ff;border:0;border-radius:10px;color:#1f4f9a}.hp .hs{border-top:2px solid #e3e8ef;margin-top:14px;padding-top:10px}.hp .ht{font-size:19px;font-weight:bold;line-height:1.4}.hp .hk{font-size:16px;font-weight:bold;color:#1f6feb;margin:4px 0 0}.hp .hd{font-size:14px;color:#556;margin:2px 0 6px}.hp .hh{display:inline-block;background:#1f6feb;color:#fff;border-radius:6px;padding:0 8px;font-size:13px;margin-bottom:2px}.hp ol{margin:4px 0 4px 22px;padding:0}.hp li{margin:4px 0}.hp .seg{display:flex;gap:8px;margin:8px 0}.hp .seg button{flex:1;padding:10px 4px;font-weight:bold}.hp .seg button.on{background:#1f6feb;color:#fff}.hp .os{display:none;background:#f3f6fa;border-radius:10px;padding:6px 10px}.hp .os.on{display:block}
 body.bt header{background:#0f8a6d}body.bt .tabs{border-bottom-color:#0f8a6d}body.bt .tab.on,body.bt .chip.on,body.bt button.p{background:#0f8a6d;border-color:#0f8a6d;color:#fff}body.bt .chip.on{color:#fff}body.bt .mode button.on{color:#0f8a6d}body.bt .day,body.bt .when,body.bt summary{color:#0f8a6d}body.bt button{border-color:#0f8a6d;color:#0f8a6d}body.bt button.p{color:#fff}body.bt button.d{border-color:#c33;color:#c33}body.bt .mode button{color:#fff;border:0}body.bt .mode button.on{color:#0f8a6d}body.bt button.o{border-color:#1b8a3a;color:#1b8a3a;background:#e6f6ea}body.bt button.o.on{background:#1b8a3a;color:#fff}body.bt button.t{border-color:#d98a00;color:#9a6200;background:#fff8e6}body.bt button.t.on{background:#d98a00;color:#fff}
 .day{font-weight:bold;margin:14px 2px 6px;color:#1f6feb}.day.today{color:#c33}
 .when{font-size:18px;font-weight:bold;color:#1f6feb}
@@ -114,18 +114,20 @@ function nameForm(msg,cancel){$('sin').innerHTML='<h3>お名前</h3><p class="sm
 function setName(){var n=$('fname').value.trim().slice(0,20);if(!n){toast('名前を入れてください');return}me=n;try{localStorage.setItem('pta_name',me)}catch(e){}$('who').textContent='('+me+'さん)';closeS();render();toast('お名前を「'+me+'」にしました','ok');if(!helpSeen())setTimeout(showHelp,500)}
 function helpSeen(){try{return localStorage.getItem('pta_help')==='1'}catch(e){return true}}
 function helpTab(a){var i=$('hos-ios'),d=$('hos-and');i.className='os'+(a?'':' on');d.className='os'+(a?' on':'');$('hb-ios').className=a?'':'on';$('hb-and').className=a?'on':''}
+function hgo(i){var e=$('hp-'+i);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function showHelp(){
-  var W=BT?'声掛け先':'訪問先',V=BT?'声掛け':'訪問';
-  $('sin').innerHTML='<div class="hp"><h3 style="margin-top:0">❓ 使い方</h3><div class="box"><b>これだけ覚えればOK</b><ol><li><b>担当</b>を入れる → 「この会社は私が行く」とみんなに伝わる</li><li><b>予定(日時)</b>を入れる → 「一緒に行く」ボタンが出て、<span class="k">同席してくれる人を募れる</span></li><li>ほかの人は<b>「一緒に行く」を押すだけ</b> → 同席の表明になる</li></ol></div>'
-  +'<h3>① ホーム画面に追加(1回だけ)</h3><div class="seg"><button id="hb-ios" class="on" onclick="helpTab(false)">iPhone</button><button id="hb-and" onclick="helpTab(true)">Android</button></div>'
-  +'<div class="os on" id="hos-ios"><ol><li><b>Safari</b>でこのページを開く</li><li>画面の下の<b>共有ボタン</b>(四角から矢印が上に出ているマーク)をタップ</li><li>メニューを上にスクロールして<b>「ホーム画面に追加」</b></li><li>右上の<b>「追加」</b></li></ol></div>'
-  +'<div class="os" id="hos-and"><ol><li><b>Chrome</b>でこのページを開く</li><li>右上の<b>「︙」</b>(縦の3つの点)をタップ</li><li><b>「ホーム画面に追加」</b>(「アプリをインストール」でもOK)</li><li>確認で<b>「追加」</b></li></ol></div>'
-  +'<h3>② 担当になる</h3><ol><li>「🏢 '+W+'」タブで、会社の名前をタップして開く</li><li><b>「私が担当する」</b>を押す(やめるときは「担当をやめる」)</li></ol>'
-  +'<h3>③ 予定を入れる</h3><ol><li>会社を開いて、青い<b>「予定・結果メモを入力」</b>を押す</li><li><b>面会予定日時</b>を入れて、<b>「保存」</b></li></ol><div class="small">→ 状況が自動で変わり、「📅 予定」タブに日付順で出ます。</div>'
-  +'<h3>④ 同席する・誘う</h3><ol><li>予定が入った会社に出る<b>「一緒に行く」</b>(同席します)か<b>「△行けたら行く」</b>を押す<br><span class="small">※予定を入れていない会社には出ません</span></li><li><b>「📣 みんなを誘う」</b>で共有画面が開く → <b>LINE WORKS</b>を選び、トークルームを選ぶと、案内文が入って止まります。<b>送信は自分で押します</b>。</li><li>同席の表明は「○行く: ○○」で確認できます。</li></ol>'
-  +'<h3>⑤ みんなの予定を見る</h3><div>「📅 予定」タブで「自分」を押すと、自分が担当・同席する予定だけが見られます。入力した内容は、全員の画面に自動で反映されます。</div>'
-  +'<div class="row" style="margin-top:14px"><button class="p" style="width:100%;padding:13px" onclick="helpDone()">わかった</button></div></div>';
-  $('sheet').style.display='block';if(/Android/i.test(navigator.userAgent))helpTab(true)}
+  var W=BT?'声掛け先':'訪問先';
+  var T=[['📌','だれが行くか決めたい','担当','「この会社は私が行く」と、みんなに伝える機能','<li>「🏢 '+W+'」タブで、会社の名前をタップ</li><li><b>「私が担当する」</b>を押す</li>'],
+   ['📅','いつ行くか、みんなに知らせたい','予定','日時を入れて、みんなの予定に載せる機能','<li>会社を開いて<b>「予定・結果メモを入力」</b></li><li><b>面会予定日時</b>を入れて<b>「保存」</b></li>'],
+   ['🙋','一緒に行きたい・行ける人を集めたい','同席','予定が入った会社に「一緒に行く」を出す機能','<li>予定が入った会社を開く(予定がないと出ません)</li><li><b>「一緒に行く」</b>(行ける)か<b>「△行けたら行く」</b>を押す</li><li>「○行く: 〇〇」で、だれが来るか見える</li>'],
+   ['📣','LINE WORKSで、みんなを誘いたい','みんなを誘う','案内文をつくって、LINE WORKSに送る準備をする機能','<li>会社を開いて<b>「📣 みんなを誘う」</b></li><li><b>LINE WORKS</b>→トークルームを選ぶ</li><li>文が入って止まる。<b>送信は自分で押す</b></li>'],
+   ['👀','みんなの予定を見たい','予定タブ','日付順に、みんなの予定が並ぶ画面','<li>下の<b>「📅 予定」</b>タブを開く</li><li><b>「自分」</b>を押すと、自分の分だけ見える</li>'],
+   ['📱','アプリをすぐ開けるようにしたい','ホーム画面に追加','スマホの画面にアイコンを置く機能(1回だけ)','<div class="seg"><button id="hb-ios" class="on" onclick="helpTab(false)">iPhone</button><button id="hb-and" onclick="helpTab(true)">Android</button></div><div class="os on" id="hos-ios"><ol><li><b>Safari</b>で開く</li><li>下の<b>共有ボタン</b>(□に↑)</li><li><b>「ホーム画面に追加」</b>→<b>「追加」</b></li></ol></div><div class="os" id="hos-and"><ol><li><b>Chrome</b>で開く</li><li>右上の<b>「︙」</b></li><li><b>「ホーム画面に追加」</b>→<b>「追加」</b></li></ol></div>']];
+  var h='<div class="hp"><h3 style="margin:0 0 4px;font-size:19px">❓ 使い方</h3><div class="small">知りたいところを、タップしてください</div><div class="toc">'
+   +T.map(function(t,i){return'<button onclick="hgo('+i+')">'+t[0]+' '+t[1]+'</button>'}).join('')+'</div>';
+  T.forEach(function(t,i){h+='<div class="hs" id="hp-'+i+'"><div class="ht">'+t[0]+' '+t[1]+'</div><div class="hk">→ 「'+t[2]+'」</div><div class="hd">'+t[3]+'</div><div class="hh">使い方</div>'+(i===5?t[4]:'<ol>'+t[4]+'</ol>')+'</div>'});
+  h+='<div class="row" style="margin-top:12px"><button class="p" style="width:100%;padding:13px" onclick="helpDone()">わかった</button></div></div>';
+  $('sin').innerHTML=h;$('sheet').style.display='block';if(/Android/i.test(navigator.userAgent))helpTab(true)}
 function helpDone(){try{localStorage.setItem('pta_help','1')}catch(e){}closeS()}
 function rename(){nameForm('お名前を変えられます。',true)}
 function yen(n){return n?(n/10000)+'万円':'—'}
