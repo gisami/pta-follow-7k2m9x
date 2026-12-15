@@ -38,6 +38,7 @@ main{padding:10px;max-width:700px;margin:auto;padding-bottom:90px}
 .st-未接触{background:#e6e6e6;color:#555}.st-訪問予定{background:#fff3b0;color:#7a5b00}.st-訪問済{background:#cfe3ff;color:#1f4f9a}.st-返事待ち{background:#ffd9a0;color:#8a4b00}.st-承諾{background:#bdeccb;color:#145a2a}.st-辞退{background:#f3c4c4;color:#8a1c1c}.st-保留{background:#e3d6f7;color:#4b2a8a}.st-対象外{background:#ddd;color:#888}
 .st-声掛け済み{background:#cfe3ff;color:#1f4f9a}.st-出店決定{background:#bdeccb;color:#145a2a}
 .top{display:flex;gap:8px;align-items:flex-start}.top h1{flex:1;min-width:0}.mode{display:flex;flex:none;border-radius:16px;overflow:hidden;border:1px solid #fffa}.mode button{border:0;border-radius:0;padding:5px 11px;font-size:13px;background:transparent;color:#fff}.mode button.on{background:#fff;color:#1f6feb;font-weight:bold}
+.hp h3{margin:16px 0 6px;font-size:17px}.hp ol{margin:4px 0 4px 20px;padding:0}.hp li{margin:5px 0}.hp .k{background:#fff3b0;padding:0 3px;border-radius:3px;font-weight:bold}.hp .box{background:#fffbe6;border:2px solid #f5c400;border-radius:10px;padding:8px 12px;margin:8px 0}.hp .seg{display:flex;gap:8px;margin:8px 0}.hp .seg button{flex:1;padding:10px 4px;font-weight:bold}.hp .seg button.on{background:#1f6feb;color:#fff}.hp .os{display:none;background:#f3f6fa;border-radius:10px;padding:6px 10px}.hp .os.on{display:block}
 body.bt header{background:#0f8a6d}body.bt .tabs{border-bottom-color:#0f8a6d}body.bt .tab.on,body.bt .chip.on,body.bt button.p{background:#0f8a6d;border-color:#0f8a6d;color:#fff}body.bt .chip.on{color:#fff}body.bt .mode button.on{color:#0f8a6d}body.bt .day,body.bt .when,body.bt summary{color:#0f8a6d}body.bt button{border-color:#0f8a6d;color:#0f8a6d}body.bt button.p{color:#fff}body.bt button.d{border-color:#c33;color:#c33}body.bt .mode button{color:#fff;border:0}body.bt .mode button.on{color:#0f8a6d}body.bt button.o{border-color:#1b8a3a;color:#1b8a3a;background:#e6f6ea}body.bt button.o.on{background:#1b8a3a;color:#fff}body.bt button.t{border-color:#d98a00;color:#9a6200;background:#fff8e6}body.bt button.t.on{background:#d98a00;color:#fff}
 .day{font-weight:bold;margin:14px 2px 6px;color:#1f6feb}.day.today{color:#c33}
 .when{font-size:18px;font-weight:bold;color:#1f6feb}
@@ -60,7 +61,7 @@ button,.chip,summary,select{transition:transform .07s,filter .07s,background .15
 button:active,.chip:active{transform:scale(.94);filter:brightness(.85)}summary:active{filter:brightness(.9)}select:active{filter:brightness(.92)}
 .flash{animation:fl 2.6s ease-out}@keyframes fl{0%,55%{box-shadow:0 0 0 4px #ffb300,0 0 20px #ffb300;background:#fff8e1}100%{box-shadow:0 1px 3px #0002}}
 </style></head><body>
-<header><div class="top"><h1><span id="ttl">協賛フォロー</span> <small id="who"></small> <button onclick="rename()" style="padding:2px 8px;font-size:12px">名前変更</button></h1><div class="mode"><button id="m-sp" onclick="setMode('')">協賛</button><button id="m-bt" onclick="setMode('B')">ブース</button></div></div><div class="s"><span id="sum"></span></div><div class="s"><button onclick="load(true,true)" style="padding:3px 10px;font-size:13px">🔄 最新にする</button> <span id="ts">取得中…</span></div></header>
+<header><div class="top"><h1><span id="ttl">協賛フォロー</span> <small id="who"></small> <button onclick="rename()" style="padding:2px 8px;font-size:12px">名前変更</button></h1><div class="mode"><button id="m-sp" onclick="setMode('')">協賛</button><button id="m-bt" onclick="setMode('B')">ブース</button></div></div><div class="s"><span id="sum"></span></div><div class="s"><button onclick="load(true,true)" style="padding:3px 10px;font-size:13px">🔄 最新にする</button> <button onclick="showHelp()" style="padding:3px 10px;font-size:13px">❓ 使い方</button> <span id="ts">取得中…</span></div></header>
 <div class="tabs"><button class="tab on" id="tab-sch" onclick="setTab('sch')">📅 予定</button><button class="tab" id="tab-list" onclick="setTab('list')"><span id="tl">🏢 訪問先</span></button><button class="tab" id="tab-dash" onclick="setTab('dash')">📊 達成</button><button class="tab" id="tab-hist" onclick="setTab('hist')">🕘 履歴</button></div>
 <div class="sub" id="sub"></div>
 <main id="list">読み込み中…</main>
@@ -110,7 +111,22 @@ function pump(){if(SENDING)return;var f=SENDQ.shift();if(!f)return;SENDING=true;
 function goList(){F.st='すべて';F.own='すべて';F.area='すべて';F.cat='すべて';F.cus='すべて';F.t1=F.t2=F.t3=false;F.q='';tab='list';['sch','list','dash','hist'].forEach(function(x){$('tab-'+x).className='tab'+(x==='list'?' on':'')})}
 function ask(){if(me){$('who').textContent='('+me+'さん)';return}nameForm('はじめに、お名前(ニックネーム可)を入れてください。変更履歴や「一緒に行く」に表示されます。',false)}
 function nameForm(msg,cancel){$('sin').innerHTML='<h3>お名前</h3><p class="small">'+msg+'</p><input type="text" id="fname" value="'+esc(me)+'" placeholder="例: 元気"><div class="row" style="margin-top:12px"><button class="p" onclick="setName()">決定</button>'+(cancel?'<button onclick="closeS()">キャンセル</button>':'')+'</div>';$('sheet').style.display='block'}
-function setName(){var n=$('fname').value.trim().slice(0,20);if(!n){toast('名前を入れてください');return}me=n;try{localStorage.setItem('pta_name',me)}catch(e){}$('who').textContent='('+me+'さん)';closeS();render();toast('お名前を「'+me+'」にしました','ok')}
+function setName(){var n=$('fname').value.trim().slice(0,20);if(!n){toast('名前を入れてください');return}me=n;try{localStorage.setItem('pta_name',me)}catch(e){}$('who').textContent='('+me+'さん)';closeS();render();toast('お名前を「'+me+'」にしました','ok');if(!helpSeen())setTimeout(showHelp,500)}
+function helpSeen(){try{return localStorage.getItem('pta_help')==='1'}catch(e){return true}}
+function helpTab(a){var i=$('hos-ios'),d=$('hos-and');i.className='os'+(a?'':' on');d.className='os'+(a?' on':'');$('hb-ios').className=a?'':'on';$('hb-and').className=a?'on':''}
+function showHelp(){
+  var W=BT?'声掛け先':'訪問先',V=BT?'声掛け':'訪問';
+  $('sin').innerHTML='<div class="hp"><h3 style="margin-top:0">❓ 使い方</h3><div class="box"><b>これだけ覚えればOK</b><ol><li><b>担当</b>を入れる → 「この会社は私が行く」とみんなに伝わる</li><li><b>予定(日時)</b>を入れる → 「一緒に行く」ボタンが出て、<span class="k">同席してくれる人を募れる</span></li><li>ほかの人は<b>「一緒に行く」を押すだけ</b> → 同席の表明になる</li></ol></div>'
+  +'<h3>① ホーム画面に追加(1回だけ)</h3><div class="seg"><button id="hb-ios" class="on" onclick="helpTab(false)">iPhone</button><button id="hb-and" onclick="helpTab(true)">Android</button></div>'
+  +'<div class="os on" id="hos-ios"><ol><li><b>Safari</b>でこのページを開く</li><li>画面の下の<b>共有ボタン</b>(四角から矢印が上に出ているマーク)をタップ</li><li>メニューを上にスクロールして<b>「ホーム画面に追加」</b></li><li>右上の<b>「追加」</b></li></ol></div>'
+  +'<div class="os" id="hos-and"><ol><li><b>Chrome</b>でこのページを開く</li><li>右上の<b>「︙」</b>(縦の3つの点)をタップ</li><li><b>「ホーム画面に追加」</b>(「アプリをインストール」でもOK)</li><li>確認で<b>「追加」</b></li></ol></div>'
+  +'<h3>② 担当になる</h3><ol><li>「🏢 '+W+'」タブで、会社の名前をタップして開く</li><li><b>「私が担当する」</b>を押す(やめるときは「担当をやめる」)</li></ol>'
+  +'<h3>③ 予定を入れる</h3><ol><li>会社を開いて、青い<b>「予定・結果メモを入力」</b>を押す</li><li><b>面会予定日時</b>を入れて、<b>「保存」</b></li></ol><div class="small">→ 状況が自動で変わり、「📅 予定」タブに日付順で出ます。</div>'
+  +'<h3>④ 同席する・誘う</h3><ol><li>予定が入った会社に出る<b>「一緒に行く」</b>(同席します)か<b>「△行けたら行く」</b>を押す<br><span class="small">※予定を入れていない会社には出ません</span></li><li><b>「📣 みんなを誘う」</b>で共有画面が開く → <b>LINE WORKS</b>を選び、トークルームを選ぶと、案内文が入って止まります。<b>送信は自分で押します</b>。</li><li>同席の表明は「○行く: ○○」で確認できます。</li></ol>'
+  +'<h3>⑤ みんなの予定を見る</h3><div>「📅 予定」タブで「自分」を押すと、自分が担当・同席する予定だけが見られます。入力した内容は、全員の画面に自動で反映されます。</div>'
+  +'<div class="row" style="margin-top:14px"><button class="p" style="width:100%;padding:13px" onclick="helpDone()">わかった</button></div></div>';
+  $('sheet').style.display='block';if(/Android/i.test(navigator.userAgent))helpTab(true)}
+function helpDone(){try{localStorage.setItem('pta_help','1')}catch(e){}closeS()}
 function rename(){nameForm('お名前を変えられます。',true)}
 function yen(n){return n?(n/10000)+'万円':'—'}
 function pd(s){if(!s)return null;var d=new Date(s);return isNaN(d)?null:d}
@@ -346,5 +362,5 @@ function save(id){
    msg:'「'+f.社名+'」を追加しました'})}
 if(BT){document.body.className='bt';$('ttl').textContent='こども×企業ブース';$('tl').textContent='🎪 声掛け先';$('fab').textContent='＋ 声掛け先を追加';$('tab-dash').textContent='📊 達成';document.title='こども×企業ブース声掛け'}
 $('m-'+(BT?'bt':'sp')).className='on';
-ask();load(true);setInterval(refreshIfIdle,15000);
+ask();if(me&&!helpSeen())setTimeout(showHelp,600);load(true);setInterval(refreshIfIdle,15000);
 </script></body></html>
