@@ -191,11 +191,11 @@ function renderSch(rows){
   $('sub').innerHTML=kbar()+'<div class="small">誰の予定?(担当者・同行者でしぼる)</div>'+chips(ppl,'who',F.who)
    +'<div class="row"><button class="chip '+(F.past?'on':'')+'" onclick="F.past=!F.past;render()">過去の予定も見る</button><button class="p" style="background:#d33;border-color:#d33;padding:6px 12px;font-size:14px'+(F.kb==='すべて'&&F.who==='全員'&&!F.past?';opacity:.5':'')+'" onclick="resetS()">✕ 絞り込みを解除</button></div>';
   var who=F.who==='自分'?me:F.who,today=new Date();today.setHours(0,0,0,0);
-  var L=rows.filter(function(r){if(F.kb!=='すべて'&&kb(r)!==F.kb)return false;var d=pd(r.面会予定);if(!d)return false;if(!F.past&&d<today)return false;if(F.past&&d>=today)return false;if(who!=='全員'&&!involved(r,who))return false;return true});
+  var L=rows.filter(function(r){if(F.kb!=='すべて'&&kb(r)!==F.kb)return false;var d=pd(r.面会予定);if(!d)return false;if(!F.past&&(r.状況==='辞退'||r.状況==='対象外'))return false;if(!F.past&&d<today)return false;if(F.past&&d>=today)return false;if(who!=='全員'&&!involved(r,who))return false;return true});
   L.sort(function(a,b){return F.past?String(b.面会予定).localeCompare(String(a.面会予定)):String(a.面会予定).localeCompare(String(b.面会予定))});
   var h='',day='';
   L.forEach(function(r){var d=pd(r.面会予定),k=fmtD(d);if(k!==day){day=k;var isT=d.toDateString()===new Date().toDateString();h+='<div class="day'+(isT?' today':'')+'">'+(isT?'★今日 ':'')+k+'</div>'}h+=card(r,true)});
-  $('list').innerHTML=h||'<p class="small">'+(F.past?'過去の予定はありません':'これからの予定はまだありません。「訪問先リスト」から面会予定日時を入れてください。')+'</p>'}
+  $('list').innerHTML=h||'<p class="small">'+(F.past?'過去の予定はありません':'これからの予定はまだありません(辞退・対象外にした会社は出ません)。「訪問先リスト」から面会予定日時を入れてください。')+'</p>'}
 function renderList(rows){
   var ae=document.activeElement;if(ae&&ae.id==='q'&&$('sub').innerHTML){renderListBody();return}
   var isS=F.kb==='協賛',kr=rows.filter(function(r){return F.kb==='すべて'||kb(r)===F.kb});
